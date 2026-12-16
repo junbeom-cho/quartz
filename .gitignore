@@ -16,5 +16,5 @@ quartz/cli/tui/dist/
 .env.*
 !.env.example
 
-# deploy/cron.sh 로그
+# 배포 기록 (deployed-commit)
 deploy/logs/

@@ -35,7 +35,7 @@ cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.."
 exec 9>/tmp/quartz-deploy.lock
 if ! flock -n 9; then
   echo "✗ 다른 배포가 실행 중입니다" >&2
-  exit 75 # cron.sh는 다음 실행에서 다시 시도한다
+  exit 75
 fi
 
 # pull로 바뀐 이 스크립트를 이번 실행부터 쓰도록 다시 실행한다
@@ -105,6 +105,5 @@ fi
 rsync -a --no-times --checksum --delay-updates --delete-after --filter='R .~tmp~/' --filter='P /naver[0-9a-f]*.html' "$STAGING/" "$LIVE/"
 
 mkdir -p deploy/logs
-echo "$commit" > deploy/logs/deployed-commit # cron.sh가 이미 배포한 커밋인지 판단하는 데 쓴다
-# cron.sh가 이 줄에서 페이지 수를 읽어 로그에 남긴다
+echo "$commit" > deploy/logs/deployed-commit # 사이트에 마지막으로 올린 커밋
 echo "✅ $(date -Is) — $(find "$LIVE" -name '*.html' | wc -l) pages"
