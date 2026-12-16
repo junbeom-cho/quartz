@@ -39,6 +39,20 @@ configuration:
         tertiary: "#84a59d"
         highlight: rgba(143, 159, 169, 0.15)
         textHighlight: "#b3aa0288"
+  links:
+    markdownLinkResolution: shortest
+    disableBrokenWikilinks: true
+  fonts:
+    fontOrigin: local
+    body: '"Pretendard", "SymbolsNerdFontMono", sans-serif'
+    header: '"Pretendard", "SymbolsNerdFontMono", sans-serif'
+    code: '"JetBrains Mono", "Pretendard", monospace'
+  drafts:
+    publish: true
+  contentIndex:
+    enableSiteMap: true
+    enableRSS: true
+    includeEmptyFiles: false
 plugins:
   - source: github:quartz-community/created-modified-date
     enabled: true
@@ -73,12 +87,6 @@ plugins:
       priority: 30
       display: desktop-only
       condition: has-toc
-  - source: github:quartz-community/crawl-links
-    enabled: true
-    options:
-      markdownLinkResolution: shortest
-      disableBrokenWikilinks: true
-    order: 60
   - source: github:quartz-community/description
     enabled: true
     order: 70
@@ -99,25 +107,10 @@ plugins:
   - source: github:quartz-community/roam
     enabled: false
     order: 92
-  - source: github:quartz-community/fonts
-    enabled: true
-    options:
-      fontOrigin: local
-      body: '"Pretendard", "SymbolsNerdFontMono", sans-serif'
-      header: '"Pretendard", "SymbolsNerdFontMono", sans-serif'
-      code: '"JetBrains Mono", "Pretendard", monospace'
-  - source: github:quartz-community/remove-draft
-    enabled: false
   - source: github:quartz-community/explicit-publish
     enabled: true
   - source: github:quartz-community/alias-redirects
     enabled: true
-  - source: github:quartz-community/content-index
-    enabled: true
-    options:
-      enableSiteMap: true
-      enableRSS: true
-      includeEmptyFiles: false
   - source: github:quartz-community/favicon
     enabled: true
   - source: github:quartz-community/og-image
@@ -242,8 +235,6 @@ plugins:
         - aliases
       excludedProperties: []
       hidePropertiesView: false
-      delimiters: ---
-      language: yaml
     order: 5
     layout:
       position: beforeBody
